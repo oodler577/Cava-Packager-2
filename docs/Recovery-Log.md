@@ -16,7 +16,7 @@ The original console completed the scan and build in about one minute. Cava prod
 
 ## Modern runtime follow-up
 
-The original Cava x64 console rejected Citrus Perl 5.44.0 when starting the scan. The maintained guide shows how to stage a separate private modern runtime with the Citrus launcher. [Modern Citrus application packaging](https://github.com/oodler577/Cava-Packager-2/wiki/Modern-Citrus-Application-Packaging)
+The original Cava x64 console rejected both Citrus Perl 5.42.3 and 5.44.0 when starting the scan. The maintained guide shows how to stage a separate private modern runtime with the Citrus launcher. [Modern Citrus application packaging](https://github.com/oodler577/Cava-Packager-2/wiki/Modern-Citrus-Application-Packaging)
 
 ## Keep repository and wiki pages in sync
 

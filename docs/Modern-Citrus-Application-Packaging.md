@@ -4,7 +4,7 @@ This Windows x64 workflow stages an application and a complete private Citrus Pe
 
 ## Original Cava compatibility
 
-The original Cava Packager 2.0.80 scans and builds the recovery example with historical Citrus 5.16.3. The modern Citrus 5.44.0 runtime from the Windows release workflow loaded Wx 3.010 and wxWidgets 3.2.8, ran its GUI event loop, and queried SQLite. Cava saw the selected Perl and rejected version 5.44.0 at the beginning of its project scan. The scan therefore never reached the application code or the Wx module rules. [Historical recovery](https://github.com/oodler577/Cava-Packager-2/wiki/Recovery-Log) · [Citrus runtime build](https://github.com/oodler577/Citrus-Perl-2/actions/runs/48419301042)
+The original Cava Packager 2.0.80 scans and builds the recovery example with historical Citrus 5.16.3. The 5.42.3 and 5.44.0 runtimes from the Citrus Windows preview both loaded Wx 3.010 and wxWidgets 3.2.8, ran the GUI event loop, and queried SQLite. Cava rejected each modern Perl version before scanning application code or applying its Wx module rules. [Historical recovery](https://github.com/oodler577/Cava-Packager-2/wiki/Recovery-Log) · [Citrus runtime build](https://github.com/oodler577/Citrus-Perl-2/actions/runs/48419301042)
 
 To repeat the Cava compatibility test, open or create the resource example project in Cava and select the extracted runtime's `perl/bin/perl.exe` as its Perl interpreter. First verify that the selected Perl runs the runtime's `test-wx-sqlite.pl`. Then run this in the same test environment. Keep the scan log alongside the runtime release or build reference.
 
@@ -13,11 +13,11 @@ To repeat the Cava compatibility test, open or create the resource example proje
 $LASTEXITCODE
 ```
 
-For Perl 5.44.0, the console returned 105 and reported the Perl version unsupported. See `cava20-logs/scan.log` in the Cava project.
+For both modern versions, the console returned 105 and reported the selected Perl version unsupported. See `cava20-logs/scan.log` in the Cava project.
 
 ## Build a relocatable Windows app folder
 
-Start with an extracted [Citrus Perl 2 Windows runtime](https://github.com/oodler577/Citrus-Perl-2/releases). Its top-level directory must contain the `perl`, `launcher-templates`, and `licenses` folders. Put the application scripts, modules, resources, and their notices in an application directory. Install any additional XS or CPAN dependencies into that same Citrus runtime before staging.
+Start with an extracted [Citrus Perl 2 Windows runtime](https://github.com/oodler577/Citrus-Perl-2/releases/tag/v0.1.0-runtime-preview.1). Its top-level directory must contain the `perl`, `launcher-templates`, and `licenses` folders. Put the application scripts, modules, resources, and their notices in an application directory. Install any additional XS or CPAN dependencies into that same Citrus runtime before staging.
 
 Run this in PowerShell from a checkout of this repository. Set `$runtime` to match the actual extracted runtime directory.
 
@@ -56,7 +56,7 @@ The compiler writes `C:\Build\CitrusSample-Setup.exe`. Use the **Citrus Sample**
 
 ## Verified on the DC VM
 
-With Citrus 5.44.0, staging worked under Unix Perl and under the Windows Perl executable in Wine. Reusing an existing output directory was rejected. The sample ZIP was extracted to a new location, and its GUI opened in a separate offline Wine prefix with no Citrus or Cava installation. The application loaded its text resource with an unrelated working directory and an intentionally invalid `PERL5OPT` in the caller's environment. A second clean Wine prefix installed the same application tree using the sample Inno Setup executable. The Start menu shortcut opened the GUI and its resource button displayed the expected text. Native Windows desktop acceptance remains open.
+With Citrus 5.42.3 and 5.44.0, the sample ZIP opened its GUI in clean offline Wine prefixes with no Citrus or Cava installation. The application loaded its text resource with an unrelated working directory and an intentionally invalid `PERL5OPT` in the caller's environment. Both per-user Inno Setup builds installed in separate clean prefixes. Each Start menu shortcut opened the GUI and its resource button displayed the expected text. Staging was also tested with the Windows 5.44.0 Perl executable in Wine, including refusal to overwrite an existing stage. Native Windows desktop acceptance remains open.
 
 ## Platform scope
 
