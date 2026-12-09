@@ -16,6 +16,6 @@ case "$origin" in
 esac
 
 cp "$repo/README.md" "$wiki/Home.md"
-for page in Citrus-Perl-and-Cava Release-Provenance Recovery-Log; do
+for page in Citrus-Perl-and-Cava Release-Provenance Recovery-Log Modern-Citrus-Application-Packaging; do
     cp "$repo/docs/$page.md" "$wiki/$page.md"
 done

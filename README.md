@@ -4,6 +4,7 @@ This is an independent recovery of Mark Dootson's Cava Packager. Cava prepared a
 
 - [Citrus Perl and Cava workflow](https://github.com/oodler577/Cava-Packager-2/wiki/Citrus-Perl-and-Cava) follows the application from source to the recipient machine.
 - [Release provenance](https://github.com/oodler577/Cava-Packager-2/wiki/Release-Provenance) lists original downloads, checksums, license and documentation links, and the Linux and Mac OS X recovery leads.
+- [Modern Citrus application packaging](https://github.com/oodler577/Cava-Packager-2/wiki/Modern-Citrus-Application-Packaging) documents what the original Cava accepts and how to stage a private modern Citrus runtime.
 - [Recovery log](https://github.com/oodler577/Cava-Packager-2/wiki/Recovery-Log) records the Windows checks and their limits.
 - [Citrus Perl 2](https://github.com/oodler577/Citrus-Perl-2/wiki) has the original runtime instructions and the separate Citrus Utilities packaging recipe.
 
