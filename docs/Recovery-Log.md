@@ -14,6 +14,10 @@ Cava opened the main window and displayed a rule-update error while offline. Aft
 
 The original console completed the scan and build in about one minute. Cava produced a 46-file application tree under `release/MyApp` with an x64 `bin/app.exe`, private `perl516.dll`, the three wxWidgets DLLs, virtualized Perl code, and XS libraries including `Wx.dll`. The application tree was copied to a different path in a fresh offline Wine prefix with neither Citrus nor Cava installed. With the working directory outside the application tree, the launcher opened the sample wxPerl window. That verified the private runtime and GUI startup. The source run verified the resource button. The packaged resource test and a native Windows installer run remain open. The [workflow guide](https://github.com/oodler577/Cava-Packager-2/wiki/Citrus-Perl-and-Cava) explains the first application test, the historical runtime candidates, and the output to capture. Linux and Mac OS X installers are still recovery leads.
 
+## Modern runtime follow-up
+
+The original Cava x64 console rejected Citrus Perl 5.44.0 when starting the scan. The maintained guide shows how to stage a separate private modern runtime with the Citrus launcher. [Modern Citrus application packaging](https://github.com/oodler577/Cava-Packager-2/wiki/Modern-Citrus-Application-Packaging)
+
 ## Keep repository and wiki pages in sync
 
 Treat `README.md` and the pages in `docs/` on `current` as the editable copies. Run the following from the repository root with an existing checkout of the Cava wiki. Review its diff before committing and pushing the wiki.
