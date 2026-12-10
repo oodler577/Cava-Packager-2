@@ -2,6 +2,7 @@
 
 This is an independent recovery of Mark Dootson's Cava Packager. Cava prepared application-specific distributions for Windows, Linux, and Mac OS X. With Citrus Perl, the developer could run a wxPerl application in a known environment and then use Cava to package it with the Perl components, native libraries, and resources it needed. The recipient installed or unpacked the application's deliverable.
 
+- [Build your first wxPerl app for Windows](https://github.com/oodler577/Cava-Packager-2/wiki/Windows-Beginner-Tutorial) is the beginner tutorial, with direct downloads for the toolkit, both Perl environments, and Inno Setup.
 - [Citrus Perl and Cava workflow](https://github.com/oodler577/Cava-Packager-2/wiki/Citrus-Perl-and-Cava) follows the application from source to the recipient machine.
 - [Release provenance](https://github.com/oodler577/Cava-Packager-2/wiki/Release-Provenance) lists original downloads, checksums, license and documentation links, and the Linux and Mac OS X recovery leads.
 - [Modern Citrus application packaging](https://github.com/oodler577/Cava-Packager-2/wiki/Modern-Citrus-Application-Packaging) documents what the original Cava accepts and how to stage a private modern Citrus runtime.

@@ -2,6 +2,8 @@
 
 This Windows x64 workflow stages an application and a complete private Citrus Perl runtime. It uses the launcher template shipped by Citrus Perl 2. The recipient launches the application through the generated EXE in the staged directory.
 
+Start with the [beginner Windows tutorial](https://github.com/oodler577/Cava-Packager-2/wiki/Windows-Beginner-Tutorial) for direct downloads and a full example from source to installer.
+
 ## Original Cava compatibility
 
 The original Cava Packager 2.0.80 scans and builds the recovery example with historical Citrus 5.16.3. The 5.42.3 and 5.44.0 runtimes from the Citrus Windows preview both loaded Wx 3.010 and wxWidgets 3.2.8, ran the GUI event loop, and queried SQLite. Cava rejected each modern Perl version before scanning application code or applying its Wx module rules. [Historical recovery](https://github.com/oodler577/Cava-Packager-2/wiki/Recovery-Log) · [Citrus runtime build](https://github.com/oodler577/Citrus-Perl-2/actions/runs/48419301042)
