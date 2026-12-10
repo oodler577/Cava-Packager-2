@@ -1,0 +1,74 @@
+name: Publish Cava toolkit preview
+
+on:
+  push:
+    tags: ['v*-preview.*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  demos:
+    runs-on: windows-2022
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        perl: ['5.42.3', '5.44.0']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test the demo ZIP and installer
+        shell: pwsh
+        run: ./release/Build-WindowsDemos.ps1 -PerlVersion '${{ matrix.perl }}' -OutputDirectory ./assets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-${{ matrix.perl }}
+          path: assets/*
+          compression-level: 0
+          if-no-files-found: error
+
+  publish:
+    needs: demos
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: demo-*
+          path: assets
+          merge-multiple: true
+      - name: Assemble and publish the preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-preview\.[1-9][0-9]*$ ]]
+          git archive --format=zip --prefix="Cava-Packager-2-$TAG/" \
+            --output="assets/Cava-Packager-2-$TAG-toolkit.zip" HEAD
+          cd assets
+          for version in 5.42.3 5.44.0; do
+            test -s "Cava-Demo-win-x64-perl-$version-portable.zip"
+            test -s "Cava-Demo-win-x64-perl-$version-Setup.exe"
+          done
+          for archive in ./*.zip; do unzip -tq "$archive"; done
+          sha256sum ./*.zip ./*.exe > SHA256SUMS.txt
+          if info=$(gh release view "$TAG" --json isDraft); then
+            jq -e '.isDraft == true' <<<"$info" >/dev/null
+            gh release upload "$TAG" ./*.zip ./*.exe SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" ./*.zip ./*.exe SHA256SUMS.txt \
+              --verify-tag --draft --prerelease \
+              --title "Cava Packager 2 toolkit $TAG" --notes-file ../release/preview-notes.md
+          fi
+          sha256sum ./*.zip ./*.exe SHA256SUMS.txt | awk '{sub(/^\.\//,"",$2); print "sha256:" $1 "\t" $2}' | sort > expected
+          id=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq ".[] | select(.tag_name == \"$TAG\" and .draft) | .id")
+          gh api "repos/$GITHUB_REPOSITORY/releases/$id/assets" --jq '.[] | [.digest, .name] | @tsv' | sort > actual
+          diff -u expected actual
+          gh release edit "$TAG" --draft=false --prerelease
