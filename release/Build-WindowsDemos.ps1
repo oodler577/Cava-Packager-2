@@ -79,8 +79,26 @@ $setup = Start-Process -FilePath $innoInstaller -ArgumentList @(
     '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', ('/DIR="{0}"' -f $inno)
 ) -Wait -PassThru
 if ($setup.ExitCode -ne 0) { throw "Inno Setup installation exit code $($setup.ExitCode)." }
+# Preserve matching support files, signatures, and license notices.
+$bundleRoot = Join-Path $work 'Relocated compiler bundle'
+$null = New-Item -ItemType Directory -Path $bundleRoot
+$bundledInno = Join-Path $bundleRoot 'inno'
+Copy-Item -LiteralPath $inno -Destination $bundledInno -Recurse
+Get-ChildItem -LiteralPath $bundledInno -File | Where-Object {
+    $_.Name -match '^unins\d{3}\.(exe|dat|msg)$'
+} | Remove-Item -Force
+foreach ($name in 'ISCC.exe', 'ISCmplr.dll', 'ISPP.dll', 'Setup.e32', 'SetupLdr.e32', 'Default.isl', 'license.txt') {
+    if (-not (Test-Path -LiteralPath (Join-Path $bundledInno $name) -PathType Leaf)) {
+        throw "The compiler bundle is missing $name."
+    }
+}
+Move-Item -LiteralPath $inno -Destination (Join-Path $work 'original-inno')
+if ($PerlVersion -eq '5.42.3') {
+    $bundleZip = Join-Path $OutputDirectory 'inno-bundle.zip'
+    & $tar -a -cf $bundleZip -C $bundleRoot inno
+}
 $recipe = Join-Path $repo 'examples\installer\CitrusSample.iss'
-& (Join-Path $inno 'ISCC.exe') "/DStageDir=$stage" "/O$OutputDirectory" "/F$base-Setup" $recipe
+& (Join-Path $bundledInno 'ISCC.exe') "/DStageDir=$stage" "/O$OutputDirectory" "/F$base-Setup" $recipe
 
 # Check the distributed copies without the build or staging trees at their old paths.
 Move-Item -LiteralPath $runtime (Join-Path $work 'original-runtime')

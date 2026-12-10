@@ -50,8 +50,15 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-preview\.[1-9][0-9]*$ ]]
-          git archive --format=zip --prefix="Cava-Packager-2-$TAG/" \
-            --output="assets/Cava-Packager-2-$TAG-toolkit.zip" HEAD
+          toolkit="Cava-Packager-2-$TAG"
+          staging=$(mktemp -d)
+          git archive --format=tar --prefix="$toolkit/" HEAD | tar -xf - -C "$staging"
+          unzip -q assets/inno-bundle.zip -d "$staging/$toolkit"
+          test -s "$staging/$toolkit/inno/ISCC.exe"
+          test -s "$staging/$toolkit/inno/license.txt"
+          rm -- assets/inno-bundle.zip
+          toolkit_zip="$PWD/assets/$toolkit-toolkit.zip"
+          (cd "$staging" && zip -qr "$toolkit_zip" "$toolkit")
           cd assets
           for version in 5.42.3 5.44.0; do
             test -s "Cava-Demo-win-x64-perl-$version-portable.zip"
