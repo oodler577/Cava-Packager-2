@@ -46,10 +46,10 @@ On the recipient machine, extract the ZIP and run `CitrusSample\perl\bin\app.exe
 
 ## Build the example installer
 
-The same stage works with the supplied Inno Setup script. This example installs per user and writes a Start menu shortcut. Set the compiler path to your own Inno Setup installation. The sample installer was built with Inno Setup 6.5.4. [Compiler command-line reference](https://jrsoftware.org/inno-setup/documentation/topic_compilercmdline.htm)
+The same stage works with the supplied Inno Setup script. This example installs per user and writes a Start menu shortcut. The [toolkit ZIP](https://github.com/oodler577/Cava-Packager-2/releases/tag/v0.1.0-preview.3) includes the Inno Setup 6.5.4 compiler, its matching support files, and license notices under `inno`. Run the command from the unpacked toolkit. If you are working from a source checkout, set the compiler path to an installed copy of Inno Setup. [Compiler command-line reference](https://jrsoftware.org/inno-setup/documentation/topic_compilercmdline.htm)
 
 ```powershell
-$compiler = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+$compiler = (Resolve-Path '.\inno\ISCC.exe').Path
 & $compiler "/DStageDir=$stage" '/OC:\Build' '.\examples\installer\CitrusSample.iss'
 if ($LASTEXITCODE -ne 0) { throw 'Inno Setup compilation failed.' }
 ```

@@ -10,12 +10,11 @@ Save the files in Downloads and keep their original filenames.
 
 | Download | What it does |
 | --- | --- |
-| [Cava Packager 2 toolkit ZIP](https://github.com/oodler577/Cava-Packager-2/releases/download/v0.1.0-preview.1/Cava-Packager-2-v0.1.0-preview.1-toolkit.zip) | Contains the packaging script, example app, and installer recipe. |
+| [Cava Packager 2 toolkit ZIP](https://github.com/oodler577/Cava-Packager-2/releases/download/v0.1.0-preview.3/Cava-Packager-2-v0.1.0-preview.3-toolkit.zip) | Contains the packaging script, example app, installer recipe, and the Inno Setup 6.5.4 compiler. |
 | [Citrus Perl 5.42.3 for Windows x64](https://github.com/oodler577/Citrus-Perl-2/releases/download/v0.1.0-runtime-preview.1/citrus-perl-2-windows-x64-perl-5.42.3.zip) | Contains Perl, wxPerl, and the launcher used to build the application EXE. |
-| [Inno Setup 6.5.4 installer](https://github.com/jrsoftware/issrc/releases/download/is-6_5_4/innosetup-6.5.4.exe) | Installs the compiler that turns the application folder into a Setup EXE. |
 | [Strawberry Perl 5.42.3.1 + wxPerl 3.011 portable ZIP](https://github.com/oodler577/Perl-Dist-Strawberry/releases/download/community-wx-5.42.3.1-3/strawberry-perl-5.42.3.1-64bit-wx-3.011-portable.zip) | Optional. This community build already has wxPerl, so you can run the source in Strawberry without installing Wx yourself. |
 
-If you just want to see what the finished app looks like, try the [ready-made demo installer](https://github.com/oodler577/Cava-Packager-2/releases/download/v0.1.0-preview.1/Cava-Demo-win-x64-perl-5.42.3-Setup.exe). The steps below show how to build your own copy.
+If you just want to see what the finished app looks like, try the [ready-made demo installer](https://github.com/oodler577/Cava-Packager-2/releases/download/v0.1.0-preview.3/Cava-Demo-win-x64-perl-5.42.3-Setup.exe). The steps below show how to build your own copy.
 
 ## 2. Unpack Cava and Citrus
 
@@ -26,10 +25,10 @@ $downloads = Join-Path $HOME 'Downloads'
 $lab = Join-Path $HOME 'CavaLab'
 New-Item -ItemType Directory -Path $lab -Force | Out-Null
 
-Expand-Archive -LiteralPath "$downloads\Cava-Packager-2-v0.1.0-preview.1-toolkit.zip" -DestinationPath $lab
+Expand-Archive -LiteralPath "$downloads\Cava-Packager-2-v0.1.0-preview.3-toolkit.zip" -DestinationPath $lab
 Expand-Archive -LiteralPath "$downloads\citrus-perl-2-windows-x64-perl-5.42.3.zip" -DestinationPath $lab
 
-$kit = Join-Path $lab 'Cava-Packager-2-v0.1.0-preview.1'
+$kit = Join-Path $lab 'Cava-Packager-2-v0.1.0-preview.3'
 $citrus = Join-Path $lab 'citrus-perl-2-windows-x64-perl-5.42.3'
 $citrusPerl = Join-Path $citrus 'perl\bin\perl.exe'
 $app = Join-Path $lab 'MyApp'
@@ -79,24 +78,16 @@ Click the button again and verify the message. Close the app before making the i
 
 ## 5. Make and try the installer
 
-1. Run the downloaded `innosetup-6.5.4.exe` and complete its setup. Leave the default installation path for the commands below.
-2. In the same PowerShell window, run the block below. If you installed Inno Setup in a different place, edit the first line to point to the full path of its `ISCC.exe`.
+1. In the same PowerShell window, run the block below. It uses the Inno Setup compiler from the toolkit. Keep the entire `inno` folder together so the compiler can find its support files.
 
    ```powershell
-   $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-   if (-not (Test-Path -LiteralPath $iscc)) {
-       $iscc = "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
-   }
-   if (-not (Test-Path -LiteralPath $iscc)) {
-       throw 'Set $iscc to the full path of the installed ISCC.exe.'
-   }
-
+   $iscc = Join-Path $kit 'inno\ISCC.exe'
    & $iscc "/DStageDir=$stage" "/O$lab" "$kit\examples\installer\CitrusSample.iss"
    if ($LASTEXITCODE -ne 0) { throw 'Inno Setup could not build the installer.' }
    ```
 
-3. In File Explorer, open your home folder, open `CavaLab`, and double-click **CitrusSample-Setup.exe**.
-4. After setup finishes, open **Citrus Sample** from the Start menu and click **Load bundled message** again. Send `CitrusSample-Setup.exe` to someone who wants to install your app. The installer carries the private Citrus runtime, so they can open the app without setting up Perl or wxPerl.
+2. In File Explorer, open your home folder, open `CavaLab`, and double-click **CitrusSample-Setup.exe**.
+3. After setup finishes, open **Citrus Sample** from the Start menu and click **Load bundled message** again. Send `CitrusSample-Setup.exe` to someone who wants to install your app. The installer carries the private Citrus runtime, so they can open the app without setting up Perl or wxPerl.
 
 For your own project, put your `.pl` file and resources in the source folder you pass to Cava. Make sure the source runs with the same Citrus runtime before packaging, including any additional CPAN modules the app needs. The sample Inno Setup recipe expects `app.exe`. If you change the entry filename, also change the shortcut and uninstall icon paths in a copy of the `.iss` recipe. Give your application its own name and AppId. [Inno Setup command-line compiler](https://jrsoftware.org/inno-setup/documentation/topic_compilercmdline.htm) · [Inno Setup AppId documentation](https://jrsoftware.org/inno-setup/documentation/topic_setup_appid.htm)
 
