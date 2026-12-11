@@ -4,17 +4,19 @@ You will open a small wxPerl app that displays a message when you click a button
 
 **Use a Windows x64 PC.** You can write and run the Perl source with either Citrus Perl or Strawberry Perl + wxPerl. The Cava preview packages the app with **Citrus Perl 5.42.3** in this walkthrough. You also need that Citrus download if you develop with Strawberry. The toolkit uses the launcher and runtime supplied in the Citrus ZIP. [Modern packaging guide](https://github.com/oodler577/Cava-Packager-2/wiki/Modern-Citrus-Application-Packaging)
 
+The desktop preview offers the same packaging workflow through a project window. [Start with the desktop tutorial](https://github.com/oodler577/Cava-Packager-2/wiki/Windows-Desktop).
+
 ## 1. Download the files
 
 Save the files in Downloads and keep their original filenames.
 
 | Download | What it does |
 | --- | --- |
-| [Cava Packager 2 toolkit ZIP](https://github.com/oodler577/Cava-Packager-2/releases/download/v0.1.0-preview.3/Cava-Packager-2-v0.1.0-preview.3-toolkit.zip) | Contains the packaging script, example app, installer recipe, and the Inno Setup 6.5.4 compiler. |
-| [Citrus Perl 5.42.3 for Windows x64](https://github.com/oodler577/Citrus-Perl-2/releases/download/v0.1.0-runtime-preview.1/citrus-perl-2-windows-x64-perl-5.42.3.zip) | Contains Perl, wxPerl, and the launcher used to build the application EXE. |
+| [Cava Packager 2 toolkit ZIP](https://github.com/oodler577/Cava-Packager-2/releases/download/v0.1.0-preview.4/Cava-Packager-2-v0.1.0-preview.4-toolkit.zip) | Contains the packaging script, example app, installer recipe, and the Inno Setup 6.5.4 compiler. |
+| [Citrus Perl 5.42.3 for Windows x64](https://github.com/oodler577/Citrus-Perl-2/releases/download/v0.1.0-runtime-preview.2/citrus-perl-2-windows-x64-perl-5.42.3.zip) | Contains Perl, wxPerl, and the launcher used to build the application EXE. |
 | [Strawberry Perl 5.42.3.1 + wxPerl 3.011 portable ZIP](https://github.com/oodler577/Perl-Dist-Strawberry/releases/download/community-wx-5.42.3.1-3/strawberry-perl-5.42.3.1-64bit-wx-3.011-portable.zip) | Optional. This community build already has wxPerl, so you can run the source in Strawberry without installing Wx yourself. |
 
-If you just want to see what the finished app looks like, try the [ready-made demo installer](https://github.com/oodler577/Cava-Packager-2/releases/download/v0.1.0-preview.3/Cava-Demo-win-x64-perl-5.42.3-Setup.exe). The steps below show how to build your own copy.
+If you just want to see what the finished app looks like, try the [ready-made demo installer](https://github.com/oodler577/Cava-Packager-2/releases/download/v0.1.0-preview.4/Cava-Demo-win-x64-perl-5.42.3-Setup.exe). The steps below show how to build your own copy.
 
 ## 2. Unpack Cava and Citrus
 
@@ -25,10 +27,10 @@ $downloads = Join-Path $HOME 'Downloads'
 $lab = Join-Path $HOME 'CavaLab'
 New-Item -ItemType Directory -Path $lab -Force | Out-Null
 
-Expand-Archive -LiteralPath "$downloads\Cava-Packager-2-v0.1.0-preview.3-toolkit.zip" -DestinationPath $lab
+Expand-Archive -LiteralPath "$downloads\Cava-Packager-2-v0.1.0-preview.4-toolkit.zip" -DestinationPath $lab
 Expand-Archive -LiteralPath "$downloads\citrus-perl-2-windows-x64-perl-5.42.3.zip" -DestinationPath $lab
 
-$kit = Join-Path $lab 'Cava-Packager-2-v0.1.0-preview.3'
+$kit = Join-Path $lab 'Cava-Packager-2-v0.1.0-preview.4'
 $citrus = Join-Path $lab 'citrus-perl-2-windows-x64-perl-5.42.3'
 $citrusPerl = Join-Path $citrus 'perl\bin\perl.exe'
 $app = Join-Path $lab 'MyApp'

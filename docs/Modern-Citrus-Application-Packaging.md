@@ -19,7 +19,7 @@ For both modern versions, the console returned 105 and reported the selected Per
 
 ## Build a relocatable Windows app folder
 
-Start with an extracted [Citrus Perl 2 Windows runtime](https://github.com/oodler577/Citrus-Perl-2/releases/tag/v0.1.0-runtime-preview.1). Its top-level directory must contain the `perl`, `launcher-templates`, and `licenses` folders. Put the application scripts, modules, resources, and their notices in an application directory. Install any additional XS or CPAN dependencies into that same Citrus runtime before staging.
+Start with an extracted [Citrus Perl 2 Windows runtime](https://github.com/oodler577/Citrus-Perl-2/releases/tag/v0.1.0-runtime-preview.2). Its top-level directory must contain the `perl`, `launcher-templates`, and `licenses` folders. Put the application scripts, modules, resources, and their notices in an application directory. Install any additional XS or CPAN dependencies into that same Citrus runtime before staging.
 
 Run this in PowerShell from a checkout of this repository. Set `$runtime` to match the actual extracted runtime directory.
 
