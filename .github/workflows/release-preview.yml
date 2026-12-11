@@ -2,6 +2,7 @@ name: Publish Cava toolkit preview
 
 on:
   push:
+    branches: [modernize/cava-desktop]
     tags: ['v*-preview.*']
 
 permissions:
@@ -32,6 +33,7 @@ jobs:
           if-no-files-found: error
 
   publish:
+    if: startsWith(github.ref, 'refs/tags/')
     needs: demos
     runs-on: ubuntu-latest
     permissions:
@@ -63,6 +65,7 @@ jobs:
           for version in 5.42.3 5.44.0; do
             test -s "Cava-Demo-win-x64-perl-$version-portable.zip"
             test -s "Cava-Demo-win-x64-perl-$version-Setup.exe"
+            test -s "Cava-Desktop-win-x64-perl-$version.zip"
           done
           for archive in ./*.zip; do unzip -tq "$archive"; done
           sha256sum ./*.zip ./*.exe > SHA256SUMS.txt

@@ -26,7 +26,7 @@ function Get-VerifiedFile([string] $Url, [string] $Path, [string] $ExpectedHash)
     }
 }
 
-function Test-ExampleWindow([string] $Path, [string] $WorkingDirectory) {
+function Test-ExampleWindow([string] $Path, [string] $WorkingDirectory, [string] $Title = 'Cava recovery example') {
     $process = Start-Process -FilePath $Path -WorkingDirectory $WorkingDirectory -PassThru
     try {
         $deadline = [DateTime]::UtcNow.AddSeconds(25)
@@ -36,7 +36,7 @@ function Test-ExampleWindow([string] $Path, [string] $WorkingDirectory) {
             if ($process.HasExited) {
                 throw "$Path exited before opening its window (exit $($process.ExitCode))."
             }
-            if ($process.MainWindowTitle -eq 'Cava recovery example') {
+            if ($process.MainWindowTitle -eq $Title) {
                 Write-Host "Opened the sample window from $Path"
                 return
             }
@@ -98,6 +98,35 @@ if ($PerlVersion -eq '5.42.3') {
     & $tar -a -cf $bundleZip -C $bundleRoot inno
 }
 $recipe = Join-Path $repo 'examples\installer\CitrusSample.iss'
+$desktop = Join-Path $work 'Cava Desktop'
+& "$PSScriptRoot/Build-WindowsDesktop.ps1" -RuntimeDirectory $runtime -InnoDirectory $bundledInno -OutputDirectory $desktop
+& $tar -a -cf (Join-Path $OutputDirectory "Cava-Desktop-win-x64-perl-$PerlVersion.zip") -C $work 'Cava Desktop'
+$desktopRecipient = Join-Path $work 'Desktop recipient'
+$null = New-Item -ItemType Directory -Path $desktopRecipient
+& $tar -xf (Join-Path $OutputDirectory "Cava-Desktop-win-x64-perl-$PerlVersion.zip") -C $desktopRecipient
+$received = Join-Path $desktopRecipient 'Cava Desktop'
+Test-ExampleWindow "$received/perl/bin/cava.exe" $work 'Cava Packager 2'
+
+$project = Join-Path $work 'Desktop verification project.json'
+$desktopOutput = Join-Path $work 'Desktop project output'
+$null = New-Item -ItemType Directory -Path $desktopOutput
+@{
+    format = 1; runtime = $runtime; application = $example; entry = 'app.pl'
+    output = $desktopOutput; name = 'Cava Desktop Sample'; version = '1.0.0'
+    id = 'org.example.cava-desktop-ci'
+} | ConvertTo-Json | Set-Content -LiteralPath $project -Encoding utf8NoBOM
+$desktopLog = Join-Path $work 'desktop-build.log'
+$desktopWorker = "$received/perl/apps/application/tools/build-desktop-project.pl"
+try {
+    & "$received/perl/bin/perl.exe" -f $desktopWorker build $project $desktopLog
+} finally {
+    if (Test-Path -LiteralPath $desktopLog) { Get-Content -LiteralPath $desktopLog }
+}
+foreach ($asset in 'app-1.0.0-portable.zip', 'app-1.0.0-Setup.exe') {
+    if (-not (Test-Path -LiteralPath (Join-Path $desktopOutput $asset))) { throw "Missing $asset" }
+}
+Test-ExampleWindow "$desktopOutput/app-1.0.0/perl/bin/app.exe" $work
+
 & (Join-Path $bundledInno 'ISCC.exe') "/DStageDir=$stage" "/O$OutputDirectory" "/F$base-Setup" $recipe
 
 # Check the distributed copies without the build or staging trees at their old paths.

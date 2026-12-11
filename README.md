@@ -1,5 +1,7 @@
 # Cava Packager 2 recovery
 
+The Windows desktop front end has a saved project workflow for testing a Perl script and building a portable ZIP and installer. [Desktop build and usage](docs/Windows-Desktop.md).
+
 This is an independent recovery of Mark Dootson's Cava Packager. Cava prepared application-specific distributions for Windows, Linux, and Mac OS X. With Citrus Perl, the developer could run a wxPerl application in a known environment and then use Cava to package it with the Perl components, native libraries, and resources it needed. The recipient installed or unpacked the application's deliverable.
 
 - [Build your first wxPerl app for Windows](https://github.com/oodler577/Cava-Packager-2/wiki/Windows-Beginner-Tutorial) is the beginner tutorial, with direct downloads for the toolkit with bundled Inno Setup and both Perl environments.

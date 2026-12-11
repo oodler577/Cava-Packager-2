@@ -90,8 +90,8 @@ my $helper_bin = File::Spec->catdir($stage, 'perl', 'vendor', 'bin');
 make_path($helper_bin);
 my $helper = File::Spec->catfile($templates, 'cpwinhelper.exe');
 my $helper_target = File::Spec->catfile($helper_bin, 'cpwinhelper.exe');
-die "The helper collides with a runtime file\n" if -e $helper_target;
-copy($helper, $helper_target) or die "Copy $helper: $!\n";
+# Some runtime bundles already include the helper for their own Utilities launcher.
+copy($helper, $helper_target) or die "Copy $helper: $!\n" unless -f $helper_target;
 
 open my $launcher_file, '>:raw', $executable or die "Write $executable: $!\n";
 print {$launcher_file} $launcher or die "Write $executable: $!\n";
