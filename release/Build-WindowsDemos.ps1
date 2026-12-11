@@ -126,6 +126,18 @@ foreach ($asset in 'app-1.0.0-portable.zip', 'app-1.0.0-Setup.exe') {
     if (-not (Test-Path -LiteralPath (Join-Path $desktopOutput $asset))) { throw "Missing $asset" }
 }
 Test-ExampleWindow "$desktopOutput/app-1.0.0/perl/bin/app.exe" $work
+$projectRecipient = Join-Path $work 'Desktop project ZIP recipient'
+$null = New-Item -ItemType Directory -Path $projectRecipient
+& $tar -xf "$desktopOutput/app-1.0.0-portable.zip" -C $projectRecipient
+Move-Item -LiteralPath "$desktopOutput/app-1.0.0" -Destination (Join-Path $work 'Original desktop project stage')
+Test-ExampleWindow "$projectRecipient/app-1.0.0/perl/bin/app.exe" $work
+$projectInstall = Join-Path $work 'Desktop project installed recipient'
+$projectSetup = Start-Process -FilePath "$desktopOutput/app-1.0.0-Setup.exe" -ArgumentList @(
+    '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', ('/DIR="{0}"' -f $projectInstall)
+) -Wait -PassThru
+if ($projectSetup.ExitCode -ne 0) { throw "Desktop project installer exited with $($projectSetup.ExitCode)." }
+Test-ExampleWindow "$projectInstall/perl/bin/app.exe" $work
+
 
 & (Join-Path $bundledInno 'ISCC.exe') "/DStageDir=$stage" "/O$OutputDirectory" "/F$base-Setup" $recipe
 

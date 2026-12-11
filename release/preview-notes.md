@@ -1,5 +1,7 @@
 # Cava Packager 2 toolkit preview
 
+The Windows desktop application opens from \`perl/bin/cava.exe\` after extracting a desktop ZIP. It includes its private Citrus runtime and the Inno Setup compiler. Open the desktop guide to create a project, test a script, and build a portable application ZIP and installer. [Desktop guide](https://github.com/oodler577/Cava-Packager-2/wiki/Windows-Desktop).
+
 This preview contains the recovery project's command-line packaging toolkit for modern Citrus Perl on Windows x64. The toolkit uses Citrus's launcher template with a private Perl runtime to produce an application folder that can be distributed as a ZIP or compiled into an installer.
 
 - **Toolkit ZIP** — unpack it and run `tools/stage-citrus-app.pl` with Perl. It includes the documentation, example source, an installer recipe, and Inno Setup 6.5.4 under `inno/`. Use `inno/ISCC.exe` to compile the recipe. Obtain a matching Citrus runtime separately.
