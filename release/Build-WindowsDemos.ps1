@@ -6,10 +6,10 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $PSNativeCommandUseErrorActionPreference = $true
 
-$runtimeRelease = 'https://github.com/oodler577/Citrus-Perl-2/releases/download/v0.1.0-runtime-preview.1'
+$runtimeRelease = 'https://github.com/oodler577/Citrus-Perl-2/releases/download/v0.1.0-runtime-preview.2'
 $runtimeHashes = @{
-    '5.42.3' = '1e47b415a7c20fa663dc00d2b7503b9ffb7dfcb22d3b785c63418e723e44a281'
-    '5.44.0' = 'fc69da8453268abb7775c8f76eb1b54bc42491a024017548b7df340e207ce3bb'
+    '5.42.3' = '38159c3da3d25b2ef38544a4ef4f91919bb4dab8831528830aba60f5d30a1acc'
+    '5.44.0' = 'bdc01be38dc330076d527a54e112de86ee3ad1479448c43cba06b94afe615212'
 }
 $innoUrl = 'https://github.com/jrsoftware/issrc/releases/download/is-6_5_4/innosetup-6.5.4.exe'
 $innoHash = 'fa73bf47a4da250d185d07561c2bfda387e5e20db77e4570004cf6a133cc10b1'
